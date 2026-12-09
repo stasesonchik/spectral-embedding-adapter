@@ -1,0 +1,19 @@
+{
+  "dimensions": [
+    64
+  ],
+  "gamma_grid": [
+    0.25,
+    0.5
+  ],
+  "regularization_grid": [
+    0.01
+  ],
+  "epochs": 2,
+  "eval_every": 1,
+  "batch_size": 64,
+  "negatives": 8,
+  "learning_rate": 0.03,
+  "temperature": 0.1,
+  "seed": 42
+}

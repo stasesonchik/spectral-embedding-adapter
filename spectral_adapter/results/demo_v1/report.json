@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "data_kind": "synthetic",
+  "warning": "Synthetic verification only; not evidence of real semantic retrieval quality.",
+  "dataset_sha256": "891a9d5fb7d72f957bccfb08b14823ad49843024adbf26d9db74befd3f4c25d4",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "platform": "macOS-13.5.1-arm64-arm-64bit-Mach-O"
+  },
+  "data_shapes": {
+    "train_documents": [
+      700,
+      48
+    ],
+    "train_queries": [
+      600,
+      48
+    ],
+    "train_positive_ids": [
+      600
+    ],
+    "val_documents": [
+      250,
+      48
+    ],
+    "val_queries": [
+      160,
+      48
+    ],
+    "val_positive_ids": [
+      160
+    ],
+    "test_documents": [
+      250,
+      48
+    ],
+    "test_queries": [
+      160,
+      48
+    ],
+    "test_positive_ids": [
+      160
+    ]
+  },
+  "config": {
+    "epochs": 60,
+    "batch_size": 64,
+    "negatives": 32,
+    "learning_rate": 0.03,
+    "temperature": 0.1,
+    "regularization": 0.01,
+    "max_log_correction": 4.0,
+    "eval_every": 5,
+    "seed": 42,
+    "n_components": 24,
+    "gamma": 0.5,
+    "eigenvalue_floor": 1e-06
+  },
+  "best_epoch": 15,
+  "checkpoint_selection": "validation nDCG@10; earliest best checkpoint",
+  "test_metrics": {
+    "original": {
+      "Recall@1": 0.05,
+      "MRR@1": 0.05,
+      "nDCG@1": 0.05,
+      "Recall@5": 0.1125,
+      "MRR@5": 0.06885416666666666,
+      "nDCG@5": 0.07946529751916699,
+      "Recall@10": 0.1375,
+      "MRR@10": 0.07220238095238093,
+      "nDCG@10": 0.08757527514565526,
+      "dimension": 48,
+      "document_vector_bytes_float32": 192,
+      "document_matrix_bytes_float32": 48000
+    },
+    "centered_original": {
+      "Recall@1": 0.05,
+      "MRR@1": 0.05,
+      "nDCG@1": 0.05,
+      "Recall@5": 0.10625,
+      "MRR@5": 0.06625,
+      "nDCG@5": 0.07595525807138667,
+      "Recall@10": 0.15,
+      "MRR@10": 0.07160466269841269,
+      "nDCG@10": 0.08961272707882931,
+      "dimension": 48,
+      "document_vector_bytes_float32": 192,
+      "document_matrix_bytes_float32": 48000
+    },
+    "pca": {
+      "Recall@1": 0.04375,
+      "MRR@1": 0.04375,
+      "nDCG@1": 0.04375,
+      "Recall@5": 0.10625,
+      "MRR@5": 0.063125,
+      "nDCG@5": 0.07364856903120828,
+      "Recall@10": 0.15,
+      "MRR@10": 0.06847966269841269,
+      "nDCG@10": 0.08730603803865092,
+      "dimension": 24,
+      "document_vector_bytes_float32": 96,
+      "document_matrix_bytes_float32": 24000
+    },
+    "whitening_with_floor": {
+      "Recall@1": 0.44375,
+      "MRR@1": 0.44375,
+      "nDCG@1": 0.44375,
+      "Recall@5": 0.65,
+      "MRR@5": 0.5211458333333333,
+      "nDCG@5": 0.5533363160581597,
+      "Recall@10": 0.74375,
+      "MRR@10": 0.5332614087301588,
+      "nDCG@10": 0.5832378421375931,
+      "dimension": 24,
+      "document_vector_bytes_float32": 96,
+      "document_matrix_bytes_float32": 24000
+    },
+    "fractional_prior": {
+      "Recall@1": 0.18125,
+      "MRR@1": 0.18125,
+      "nDCG@1": 0.18125,
+      "Recall@5": 0.29375,
+      "MRR@5": 0.2185416666666667,
+      "nDCG@5": 0.23707802099606737,
+      "Recall@10": 0.36875,
+      "MRR@10": 0.22874503968253967,
+      "nDCG@10": 0.26152829784937126,
+      "dimension": 24,
+      "document_vector_bytes_float32": 96,
+      "document_matrix_bytes_float32": 24000
+    },
+    "learned_spectral": {
+      "Recall@1": 1.0,
+      "MRR@1": 1.0,
+      "nDCG@1": 1.0,
+      "Recall@5": 1.0,
+      "MRR@5": 1.0,
+      "nDCG@5": 1.0,
+      "Recall@10": 1.0,
+      "MRR@10": 1.0,
+      "nDCG@10": 1.0,
+      "dimension": 24,
+      "document_vector_bytes_float32": 96,
+      "document_matrix_bytes_float32": 24000
+    }
+  },
+  "notes": [
+    "PCA is fit on training documents only; validation/test statistics do not alter it.",
+    "Fixed fractional whitening prior is NOT the adaptive SpecTemp algorithm.",
+    "Vector bytes exclude the PCA projection, metadata, encoder, and ANN index overhead.",
+    "Training computes in float64; exported vectors and test comparison use float32 storage.",
+    "Loss is sampled-negative cross-entropy, not full-corpus cross-entropy."
+  ]
+}

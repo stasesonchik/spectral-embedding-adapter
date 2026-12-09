@@ -1,0 +1,225 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-10-21T07:49:59.982691+00:00",
+  "dataset": "nfcorpus",
+  "dataset_dir": "/Users/stanislavmalarcuk/Desktop/диплом/spectral_adapter/data/beir/nfcorpus",
+  "dataset_source_sha256": {
+    "corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+    "queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+    "qrels/train.tsv": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a",
+    "qrels/dev.tsv": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+    "qrels/test.tsv": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+  },
+  "embedding_cache": {
+    "path": "/Users/stanislavmalarcuk/Desktop/диплом/spectral_adapter/data/cache/nfcorpus_e5_small_v2_smoke256.npz",
+    "sha256": "f35e68880175b73607588c4c9d6872fc1307eb8647d80001bfc88f1de98a4078",
+    "metadata": {
+      "schema_version": 1,
+      "created_utc": "2026-10-21T07:49:52.701522+00:00",
+      "dataset": "nfcorpus",
+      "dataset_source_sha256": {
+        "corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+        "queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+        "qrels/train.tsv": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a",
+        "qrels/dev.tsv": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+        "qrels/test.tsv": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+      },
+      "subset": {
+        "max_documents": 256,
+        "selection": "qrels-frequency smoke subset; test labels touched; never report as quality"
+      },
+      "model": {
+        "id": "intfloat/e5-small-v2",
+        "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52"
+      },
+      "preprocessing": {
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "document_fields": "title + newline + text (newline omitted for empty title)",
+        "pooling": "attention-mask-weighted mean of last hidden state",
+        "normalization": "L2",
+        "max_length": 512,
+        "truncation": true
+      },
+      "counts": {
+        "documents": 256,
+        "queries": 1980
+      },
+      "embedding_dimension": 384,
+      "storage_dtype": "float32",
+      "environment": {
+        "python": "3.14.3",
+        "numpy": "2.5.3",
+        "torch": "2.11.0",
+        "transformers": "5.20.2",
+        "device": "cpu"
+      },
+      "timing_seconds": {
+        "model_load": 11.239009000128135,
+        "documents": 24.75672316690907,
+        "queries": 3.9005217088852078,
+        "total": 45.083657917100936
+      }
+    }
+  },
+  "protocol": {
+    "pca_fit": "all cached corpus documents, without qrels; shared corpus is transductive unlabeled data",
+    "training": "train qrels only; one positive sampled per query per epoch proportional to grade; all known positives excluded from negatives",
+    "selection": "partial-whitening gamma and learned regularization/epoch selected by dev nDCG@10",
+    "test": "test qrels used only after selection; exact cosine over full cached corpus",
+    "metrics": "graded nDCG@10 with 2^grade-1 gains; Recall@10 treats every positive grade as relevant",
+    "warning": "A cache with max_documents is a label-informed smoke subset and must not support quality claims."
+  },
+  "split_statistics": {
+    "train": {
+      "queries": 1605,
+      "positive_judgments": 22813,
+      "grade_counts": {
+        "1": 22813
+      }
+    },
+    "dev": {
+      "queries": 194,
+      "positive_judgments": 2456,
+      "grade_counts": {
+        "1": 2365,
+        "2": 91
+      }
+    },
+    "test": {
+      "queries": 181,
+      "positive_judgments": 2625,
+      "grade_counts": {
+        "1": 2540,
+        "2": 85
+      }
+    }
+  },
+  "config": {
+    "dimensions": [
+      64
+    ],
+    "gamma_grid": [
+      0.25,
+      0.5
+    ],
+    "regularization_grid": [
+      0.01
+    ],
+    "epochs": 2,
+    "eval_every": 1,
+    "batch_size": 64,
+    "negatives": 8,
+    "learning_rate": 0.03,
+    "temperature": 0.1,
+    "seed": 42
+  },
+  "selected_by_dev": {
+    "64": {
+      "gamma": 0.5,
+      "regularization": 0.01,
+      "best_epoch": 2,
+      "dev_metrics": {
+        "Recall@10": 0.2010366057244657,
+        "MRR@10": 0.3946796759941092,
+        "nDCG@10": 0.24887209772930555
+      }
+    }
+  },
+  "results": {
+    "64": {
+      "dev_gamma_grid": {
+        "0.25": {
+          "Recall@10": 0.1907724759366224,
+          "MRR@10": 0.3628068237604321,
+          "nDCG@10": 0.2387526462196964
+        },
+        "0.5": {
+          "Recall@10": 0.19096115311407158,
+          "MRR@10": 0.38191989854360997,
+          "nDCG@10": 0.24089011983232655
+        }
+      },
+      "learned_candidates": [
+        {
+          "regularization": 0.01,
+          "dev_metrics": {
+            "Recall@10": 0.2010366057244657,
+            "MRR@10": 0.3946796759941092,
+            "nDCG@10": 0.24887209772930555
+          },
+          "best_epoch": 2,
+          "training_seconds": 0.2433881659526378
+        }
+      ],
+      "test_metrics": {
+        "original": {
+          "Recall@10": 0.16173513832905903,
+          "MRR@10": 0.36435806366745604,
+          "nDCG@10": 0.23540596770040045,
+          "dimension": 384,
+          "bytes_per_vector_float32": 1536,
+          "document_vectors_bytes_float32": 393216,
+          "query_vectors_bytes_float32": 278016
+        },
+        "pca": {
+          "Recall@10": 0.15590010574810906,
+          "MRR@10": 0.3204967990879596,
+          "nDCG@10": 0.21374510823545342,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 65536,
+          "query_vectors_bytes_float32": 46336
+        },
+        "whitening": {
+          "Recall@10": 0.1574257540137952,
+          "MRR@10": 0.3189073050951505,
+          "nDCG@10": 0.2074545182508962,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 65536,
+          "query_vectors_bytes_float32": 46336
+        },
+        "partial_whitening_dev_selected": {
+          "Recall@10": 0.16612612597231582,
+          "MRR@10": 0.3120341138296941,
+          "nDCG@10": 0.21149663269039937,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 65536,
+          "query_vectors_bytes_float32": 46336,
+          "gamma": 0.5
+        },
+        "learned_spectral": {
+          "Recall@10": 0.16449028662292037,
+          "MRR@10": 0.32207313864772447,
+          "nDCG@10": 0.21797816353446225,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 65536,
+          "query_vectors_bytes_float32": 46336,
+          "gamma_prior": 0.5,
+          "regularization": 0.01,
+          "best_epoch": 2
+        }
+      }
+    }
+  },
+  "timing_seconds": {
+    "load_data_and_cache": 0.21861283294856548,
+    "64": {
+      "pca": 0.03668158291839063,
+      "partial_gamma_search": 0.02501774998381734,
+      "learned_training_all_regularizations": 0.2433881659526378,
+      "test_evaluation_all_methods": 0.05075220903381705,
+      "total": 0.3796902091708034
+    },
+    "total": 0.6022427091374993
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "platform": "macOS-13.5.1-arm64-arm-64bit-Mach-O"
+  },
+  "memory_accounting": "Reported byte counts include float32 vectors only, not model/PCA metadata, score matrices, Python objects, or process RSS."
+}

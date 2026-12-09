@@ -1,0 +1,495 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-10-21T07:57:58.146207+00:00",
+  "dataset": "nfcorpus",
+  "dataset_dir": "/Users/stanislavmalarcuk/Desktop/диплом/spectral_adapter/data/beir/nfcorpus",
+  "dataset_source_sha256": {
+    "corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+    "queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+    "qrels/train.tsv": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a",
+    "qrels/dev.tsv": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+    "qrels/test.tsv": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+  },
+  "embedding_cache": {
+    "path": "/Users/stanislavmalarcuk/Desktop/диплом/spectral_adapter/data/cache/nfcorpus_e5_small_v2_full.npz",
+    "sha256": "4e870c1d1bb36e87f40a944bcfa3c502f68427159bf8aa3c623ece502178ef91",
+    "metadata": {
+      "schema_version": 1,
+      "created_utc": "2026-10-21T07:56:27.521725+00:00",
+      "dataset": "nfcorpus",
+      "dataset_source_sha256": {
+        "corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+        "queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+        "qrels/train.tsv": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a",
+        "qrels/dev.tsv": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8",
+        "qrels/test.tsv": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+      },
+      "subset": {
+        "max_documents": null,
+        "selection": "full corpus"
+      },
+      "model": {
+        "id": "intfloat/e5-small-v2",
+        "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52"
+      },
+      "preprocessing": {
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "document_fields": "title + newline + text (newline omitted for empty title)",
+        "pooling": "attention-mask-weighted mean of last hidden state",
+        "normalization": "L2",
+        "max_length": 512,
+        "truncation": true
+      },
+      "counts": {
+        "documents": 3633,
+        "queries": 3237
+      },
+      "embedding_dimension": 384,
+      "storage_dtype": "float32",
+      "environment": {
+        "python": "3.14.3",
+        "numpy": "2.5.3",
+        "torch": "2.11.0",
+        "transformers": "5.20.2",
+        "device": "cpu"
+      },
+      "timing_seconds": {
+        "model_load": 1.2673186250030994,
+        "documents": 371.86589545896277,
+        "queries": 6.254262625006959,
+        "total": 382.7515454168897
+      }
+    }
+  },
+  "protocol": {
+    "pca_fit": "all cached corpus documents, without qrels; shared corpus is transductive unlabeled data",
+    "training": "train qrels only; one positive sampled per query per epoch proportional to grade; all known positives excluded from negatives",
+    "selection": "partial-whitening gamma and learned regularization/epoch selected by dev nDCG@10",
+    "test": "test qrels used only after selection; exact cosine over full cached corpus",
+    "metrics": "graded nDCG@10 with 2^grade-1 gains; Recall@10 treats every positive grade as relevant",
+    "warning": "A cache with max_documents is a label-informed smoke subset and must not support quality claims."
+  },
+  "split_statistics": {
+    "train": {
+      "queries": 2590,
+      "positive_judgments": 110575,
+      "grade_counts": {
+        "1": 110575
+      }
+    },
+    "dev": {
+      "queries": 324,
+      "positive_judgments": 11385,
+      "grade_counts": {
+        "1": 10864,
+        "2": 521
+      }
+    },
+    "test": {
+      "queries": 323,
+      "positive_judgments": 12334,
+      "grade_counts": {
+        "1": 11758,
+        "2": 576
+      }
+    }
+  },
+  "config": {
+    "dimensions": [
+      64,
+      128,
+      256
+    ],
+    "gamma_grid": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "regularization_grid": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "epochs": 20,
+    "eval_every": 2,
+    "batch_size": 64,
+    "negatives": 32,
+    "learning_rate": 0.03,
+    "temperature": 0.1,
+    "max_log_correction": 4.0,
+    "eigenvalue_floor": 1e-06,
+    "seed": 42
+  },
+  "selected_by_dev": {
+    "64": {
+      "gamma": 0.75,
+      "regularization": 0.1,
+      "best_epoch": 14,
+      "dev_metrics": {
+        "Recall@10": 0.10143315032693757,
+        "MRR@10": 0.4346646580442876,
+        "nDCG@10": 0.24520542069211698
+      }
+    },
+    "128": {
+      "gamma": 0.75,
+      "regularization": 0.1,
+      "best_epoch": 8,
+      "dev_metrics": {
+        "Recall@10": 0.13654535618277944,
+        "MRR@10": 0.5030594748187338,
+        "nDCG@10": 0.29802531474087995
+      }
+    },
+    "256": {
+      "gamma": 0.5,
+      "regularization": 0.001,
+      "best_epoch": 0,
+      "dev_metrics": {
+        "Recall@10": 0.14741121706994864,
+        "MRR@10": 0.5229472859102489,
+        "nDCG@10": 0.3095196302226218
+      }
+    }
+  },
+  "results": {
+    "64": {
+      "dev_gamma_grid": {
+        "0.25": {
+          "Recall@10": 0.08981314424627093,
+          "MRR@10": 0.3883095728003135,
+          "nDCG@10": 0.21927579782689047
+        },
+        "0.5": {
+          "Recall@10": 0.0938147013200964,
+          "MRR@10": 0.39909489515970986,
+          "nDCG@10": 0.22890940331723014
+        },
+        "0.75": {
+          "Recall@10": 0.09699856355891638,
+          "MRR@10": 0.41335611405055833,
+          "nDCG@10": 0.2352073133011327
+        }
+      },
+      "learned_candidates": [
+        {
+          "regularization": 0.001,
+          "dev_metrics": {
+            "Recall@10": 0.10886881450561951,
+            "MRR@10": 0.425170242994317,
+            "nDCG@10": 0.24420578129233797
+          },
+          "best_epoch": 6,
+          "training_seconds": 5.514516125200316
+        },
+        {
+          "regularization": 0.01,
+          "dev_metrics": {
+            "Recall@10": 0.10270594674256699,
+            "MRR@10": 0.43478958455810307,
+            "nDCG@10": 0.2442346354349225
+          },
+          "best_epoch": 14,
+          "training_seconds": 5.439691999927163
+        },
+        {
+          "regularization": 0.1,
+          "dev_metrics": {
+            "Recall@10": 0.10143315032693757,
+            "MRR@10": 0.4346646580442876,
+            "nDCG@10": 0.24520542069211698
+          },
+          "best_epoch": 14,
+          "training_seconds": 5.405884125037119
+        }
+      ],
+      "test_metrics": {
+        "original": {
+          "Recall@10": 0.15961218055124238,
+          "MRR@10": 0.5236780677183154,
+          "nDCG@10": 0.3271158615242812,
+          "dimension": 384,
+          "bytes_per_vector_float32": 1536,
+          "document_vectors_bytes_float32": 5580288,
+          "query_vectors_bytes_float32": 496128
+        },
+        "pca": {
+          "Recall@10": 0.09568399550740647,
+          "MRR@10": 0.3682834537323701,
+          "nDCG@10": 0.2154958198002571,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 930048,
+          "query_vectors_bytes_float32": 82688
+        },
+        "whitening": {
+          "Recall@10": 0.11430770468581732,
+          "MRR@10": 0.4130006388520322,
+          "nDCG@10": 0.24431214134950205,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 930048,
+          "query_vectors_bytes_float32": 82688
+        },
+        "partial_whitening_dev_selected": {
+          "Recall@10": 0.11516046818840259,
+          "MRR@10": 0.41855988009238776,
+          "nDCG@10": 0.24796166051283433,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 930048,
+          "query_vectors_bytes_float32": 82688,
+          "gamma": 0.75
+        },
+        "learned_spectral": {
+          "Recall@10": 0.12023958177436576,
+          "MRR@10": 0.4085458744901468,
+          "nDCG@10": 0.25312769423571463,
+          "dimension": 64,
+          "bytes_per_vector_float32": 256,
+          "document_vectors_bytes_float32": 930048,
+          "query_vectors_bytes_float32": 82688,
+          "gamma_prior": 0.75,
+          "regularization": 0.1,
+          "best_epoch": 14
+        }
+      }
+    },
+    "128": {
+      "dev_gamma_grid": {
+        "0.25": {
+          "Recall@10": 0.1241704499551922,
+          "MRR@10": 0.4710427689594354,
+          "nDCG@10": 0.2764253495062528
+        },
+        "0.5": {
+          "Recall@10": 0.12910037321450224,
+          "MRR@10": 0.49359567901234563,
+          "nDCG@10": 0.28896786600199525
+        },
+        "0.75": {
+          "Recall@10": 0.13039514005838834,
+          "MRR@10": 0.5043222124240643,
+          "nDCG@10": 0.2912074874484902
+        }
+      },
+      "learned_candidates": [
+        {
+          "regularization": 0.001,
+          "dev_metrics": {
+            "Recall@10": 0.13618871262510338,
+            "MRR@10": 0.5031231628453848,
+            "nDCG@10": 0.2964107213708486
+          },
+          "best_epoch": 8,
+          "training_seconds": 7.1355241250712425
+        },
+        {
+          "regularization": 0.01,
+          "dev_metrics": {
+            "Recall@10": 0.13626587311893057,
+            "MRR@10": 0.5031011169900056,
+            "nDCG@10": 0.29667008971041203
+          },
+          "best_epoch": 8,
+          "training_seconds": 7.1885306250769645
+        },
+        {
+          "regularization": 0.1,
+          "dev_metrics": {
+            "Recall@10": 0.13654535618277944,
+            "MRR@10": 0.5030594748187338,
+            "nDCG@10": 0.29802531474087995
+          },
+          "best_epoch": 8,
+          "training_seconds": 7.191295500146225
+        }
+      ],
+      "test_metrics": {
+        "original": {
+          "Recall@10": 0.15961218055124238,
+          "MRR@10": 0.5236780677183154,
+          "nDCG@10": 0.3271158615242812,
+          "dimension": 384,
+          "bytes_per_vector_float32": 1536,
+          "document_vectors_bytes_float32": 5580288,
+          "query_vectors_bytes_float32": 496128
+        },
+        "pca": {
+          "Recall@10": 0.12355606123092189,
+          "MRR@10": 0.4537593984962407,
+          "nDCG@10": 0.2721112534005583,
+          "dimension": 128,
+          "bytes_per_vector_float32": 512,
+          "document_vectors_bytes_float32": 1860096,
+          "query_vectors_bytes_float32": 165376
+        },
+        "whitening": {
+          "Recall@10": 0.1327728417661263,
+          "MRR@10": 0.47327264239028927,
+          "nDCG@10": 0.2874130024361249,
+          "dimension": 128,
+          "bytes_per_vector_float32": 512,
+          "document_vectors_bytes_float32": 1860096,
+          "query_vectors_bytes_float32": 165376
+        },
+        "partial_whitening_dev_selected": {
+          "Recall@10": 0.13486551288424523,
+          "MRR@10": 0.4752899405376185,
+          "nDCG@10": 0.2914941197071834,
+          "dimension": 128,
+          "bytes_per_vector_float32": 512,
+          "document_vectors_bytes_float32": 1860096,
+          "query_vectors_bytes_float32": 165376,
+          "gamma": 0.75
+        },
+        "learned_spectral": {
+          "Recall@10": 0.13974120889894676,
+          "MRR@10": 0.4860214261143053,
+          "nDCG@10": 0.29942346496399525,
+          "dimension": 128,
+          "bytes_per_vector_float32": 512,
+          "document_vectors_bytes_float32": 1860096,
+          "query_vectors_bytes_float32": 165376,
+          "gamma_prior": 0.75,
+          "regularization": 0.1,
+          "best_epoch": 8
+        }
+      }
+    },
+    "256": {
+      "dev_gamma_grid": {
+        "0.25": {
+          "Recall@10": 0.1455930482728338,
+          "MRR@10": 0.5175766705859298,
+          "nDCG@10": 0.3077049304770023
+        },
+        "0.5": {
+          "Recall@10": 0.14741121706994864,
+          "MRR@10": 0.5229472859102489,
+          "nDCG@10": 0.3095196302226218
+        },
+        "0.75": {
+          "Recall@10": 0.13910477157319243,
+          "MRR@10": 0.5095421810699587,
+          "nDCG@10": 0.3010977500487106
+        }
+      },
+      "learned_candidates": [
+        {
+          "regularization": 0.001,
+          "dev_metrics": {
+            "Recall@10": 0.14741121706994864,
+            "MRR@10": 0.5229472859102489,
+            "nDCG@10": 0.3095196302226218
+          },
+          "best_epoch": 0,
+          "training_seconds": 9.875725249992684
+        },
+        {
+          "regularization": 0.01,
+          "dev_metrics": {
+            "Recall@10": 0.14741121706994864,
+            "MRR@10": 0.5229472859102489,
+            "nDCG@10": 0.3095196302226218
+          },
+          "best_epoch": 0,
+          "training_seconds": 9.66647908394225
+        },
+        {
+          "regularization": 0.1,
+          "dev_metrics": {
+            "Recall@10": 0.14741121706994864,
+            "MRR@10": 0.5229472859102489,
+            "nDCG@10": 0.3095196302226218
+          },
+          "best_epoch": 0,
+          "training_seconds": 9.680043540894985
+        }
+      ],
+      "test_metrics": {
+        "original": {
+          "Recall@10": 0.15961218055124238,
+          "MRR@10": 0.5236780677183154,
+          "nDCG@10": 0.3271158615242812,
+          "dimension": 384,
+          "bytes_per_vector_float32": 1536,
+          "document_vectors_bytes_float32": 5580288,
+          "query_vectors_bytes_float32": 496128
+        },
+        "pca": {
+          "Recall@10": 0.13826741675874735,
+          "MRR@10": 0.49630940095336384,
+          "nDCG@10": 0.29664977031045947,
+          "dimension": 256,
+          "bytes_per_vector_float32": 1024,
+          "document_vectors_bytes_float32": 3720192,
+          "query_vectors_bytes_float32": 330752
+        },
+        "whitening": {
+          "Recall@10": 0.14145867770541187,
+          "MRR@10": 0.5023895523121529,
+          "nDCG@10": 0.29784622465894617,
+          "dimension": 256,
+          "bytes_per_vector_float32": 1024,
+          "document_vectors_bytes_float32": 3720192,
+          "query_vectors_bytes_float32": 330752
+        },
+        "partial_whitening_dev_selected": {
+          "Recall@10": 0.15616809562538803,
+          "MRR@10": 0.5144687699641257,
+          "nDCG@10": 0.3160436895326555,
+          "dimension": 256,
+          "bytes_per_vector_float32": 1024,
+          "document_vectors_bytes_float32": 3720192,
+          "query_vectors_bytes_float32": 330752,
+          "gamma": 0.5
+        },
+        "learned_spectral": {
+          "Recall@10": 0.15616809562538803,
+          "MRR@10": 0.5144687699641257,
+          "nDCG@10": 0.3160436895326555,
+          "dimension": 256,
+          "bytes_per_vector_float32": 1024,
+          "document_vectors_bytes_float32": 3720192,
+          "query_vectors_bytes_float32": 330752,
+          "gamma_prior": 0.5,
+          "regularization": 0.001,
+          "best_epoch": 0
+        }
+      }
+    }
+  },
+  "timing_seconds": {
+    "load_data_and_cache": 0.3123728749342263,
+    "64": {
+      "pca": 0.18036487512290478,
+      "partial_gamma_search": 0.36875508283264935,
+      "learned_training_all_regularizations": 16.3600922501646,
+      "test_evaluation_all_methods": 0.6059727920219302,
+      "total": 17.8850987078622
+    },
+    "128": {
+      "pca": 0.1778973329346627,
+      "partial_gamma_search": 0.40994216687977314,
+      "learned_training_all_regularizations": 21.515350250294432,
+      "test_evaluation_all_methods": 0.7080537499859929,
+      "total": 23.226342084119096
+    },
+    "256": {
+      "pca": 0.3073624160606414,
+      "partial_gamma_search": 0.571112124947831,
+      "learned_training_all_regularizations": 29.222247874829918,
+      "test_evaluation_all_methods": 0.7642334171105176,
+      "total": 31.348851166898385
+    },
+    "total": 72.8003074999433
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "platform": "macOS-13.5.1-arm64-arm-64bit-Mach-O"
+  },
+  "memory_accounting": "Reported byte counts include float32 vectors only, not model/PCA metadata, score matrices, Python objects, or process RSS."
+}
